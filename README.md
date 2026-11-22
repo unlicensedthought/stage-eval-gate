@@ -2,6 +2,8 @@
 
 A test that fails the build for any LLM post-stage nobody measured.
 
+Write-up: [A test that refuses to ship an LLM stage nobody measured](https://unlicensedthought.com/writing/a-test-that-refuses-to-ship-an-llm-stage/)
+
 ## The problem
 
 An LLM pipeline grows stages: a pass that strips flattery, a pass that rewrites jargon, a pass that
