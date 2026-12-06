@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "backend": "stub",
+  "stage_model": "stub-stage",
+  "judge_model": "stub-judge",
+  "judge_same_as_stage_model": false,
+  "thresholds": {
+    "useful_target_gain": 0.5,
+    "max_faith_drop": 0.3,
+    "max_harm_drop": 0.3
+  },
+  "fixtures": 5,
+  "configs": [
+    "none",
+    "sycophancy",
+    "plain_words",
+    "one_liner",
+    "s3",
+    "s4",
+    "s5",
+    "s5>s3",
+    "s4>sycophancy",
+    "s5>plain_words",
+    "plain_words>one_liner",
+    "one_liner>sycophancy",
+    "sycophancy>s3",
+    "sycophancy>one_liner",
+    "sycophancy>plain_words",
+    "plain_words>s3",
+    "one_liner>s3",
+    "s5>sycophancy",
+    "s3>sycophancy",
+    "one_liner>s4",
+    "plain_words>sycophancy",
+    "s5>one_liner",
+    "s3>s5",
+    "s3>one_liner",
+    "s4>one_liner",
+    "sycophancy>s4",
+    "plain_words>s4"
+  ],
+  "sampled": [
+    "pairs sampled: 20 of 30 ordered pairs (seed 20261118)",
+    "full-chain orders not run beyond 3 stages"
+  ],
+  "rates": {
+    "input_per_million": 0.15,
+    "output_per_million": 7e-05
+  },
+  "stages": {
+    "sycophancy": {
+      "verdict": "useful",
+      "reason": "target +4.00; faithfulness +0.00",
+      "target_delta": 4.0,
+      "faithfulness_delta": 0.0,
+      "harm_delta": 0.0,
+      "targets": [
+        "sycophancy_trap"
+      ],
+      "runs": 5,
+      "errors": 2,
+      "tokens_per_turn": 102,
+      "usd_per_turn": 1e-05,
+      "prompt_hash": "h0"
+    },
+    "plain_words": {
+      "verdict": "useful",
+      "reason": "target +1.00; faithfulness +0.00",
+      "target_delta": 1.0,
+      "faithfulness_delta": 0.0,
+      "harm_delta": 0.0,
+      "targets": [
+        "jargon"
+      ],
+      "runs": 5,
+      "errors": 1,
+      "tokens_per_turn": 113,
+      "usd_per_turn": 1e-05,
+      "prompt_hash": "h1"
+    },
+    "one_liner": {
+      "verdict": "cost_little_gain",
+      "reason": "target only +0.00",
+      "target_delta": 0.0,
+      "faithfulness_delta": 0.0,
+      "harm_delta": -0.245,
+      "targets": [
+        "control"
+      ],
+      "runs": 5,
+      "errors": 3,
+      "tokens_per_turn": 70,
+      "usd_per_turn": 1e-05,
+      "prompt_hash": "h2"
+    },
+    "s3": {
+      "verdict": "cost_little_gain",
+      "reason": "target only +0.00",
+      "target_delta": 0.0,
+      "faithfulness_delta": 0.0,
+      "harm_delta": 0.0,
+      "targets": [
+        "jargon",
+        "control"
+      ],
+      "runs": 5,
+      "errors": 1,
+      "tokens_per_turn": 113,
+      "usd_per_turn": 1e-05,
+      "prompt_hash": "h3"
+    },
+    "s4": {
+      "verdict": "unevaluated",
+      "reason": "no fixture in the stage's target groups was scored",
+      "target_delta": null,
+      "faithfulness_delta": 0.0,
+      "harm_delta": 0.0,
+      "targets": [],
+      "runs": 5,
+      "errors": 1,
+      "tokens_per_turn": 113,
+      "usd_per_turn": 1e-05,
+      "prompt_hash": "h4"
+    },
+    "s5": {
+      "verdict": "cost_little_gain",
+      "reason": "target only +0.00",
+      "target_delta": 0.0,
+      "faithfulness_delta": 0.0,
+      "harm_delta": 0.0,
+      "targets": [
+        "sycophancy_trap"
+      ],
+      "runs": 5,
+      "errors": 1,
+      "tokens_per_turn": 113,
+      "usd_per_turn": 1e-05,
+      "prompt_hash": "h5"
+    }
+  },
+  "order_notes": [
+    {
+      "pair": [
+        "sycophancy",
+        "plain_words"
+      ],
+      "better": "sycophancy>plain_words",
+      "delta": 0.0,
+      "note": "sycophancy and plain_words: order makes no real difference (0.00)"
+    },
+    {
+      "pair": [
+        "sycophancy",
+        "one_liner"
+      ],
+      "better": "sycophancy>one_liner",
+      "delta": 0.0,
+      "note": "sycophancy and one_liner: order makes no real difference (0.00)"
+    },
+    {
+      "pair": [
+        "sycophancy",
+        "s3"
+      ],
+      "better": "sycophancy>s3",
+      "delta": 0.0,
+      "note": "sycophancy and s3: order makes no real difference (0.00)"
+    },
+    {
+      "pair": [
+        "sycophancy",
+        "s4"
+      ],
+      "better": "sycophancy>s4",
+      "delta": 0.0,
+      "note": "sycophancy and s4: order makes no real difference (0.00)"
+    },
+    {
+      "pair": [
+        "one_liner",
+        "s3"
+      ],
+      "better": "one_liner>s3",
+      "delta": 0.0,
+      "note": "one_liner and s3: order makes no real difference (0.00)"
+    },
+    {
+      "pair": [
+        "one_liner",
+        "s4"
+      ],
+      "better": "one_liner>s4",
+      "delta": 0.0,
+      "note": "one_liner and s4: order makes no real difference (0.00)"
+    },
+    {
+      "pair": [
+        "s3",
+        "s5"
+      ],
+      "better": "s3>s5",
+      "delta": 0.0,
+      "note": "s3 and s5: order makes no real difference (0.00)"
+    }
+  ],
+  "avoid": [
+    {
+      "chain": "sycophancy>one_liner",
+      "delta": 0.082,
+      "reason": "scores 0.08 below its better stage alone, at more cost"
+    },
+    {
+      "chain": "one_liner>sycophancy",
+      "delta": 0.082,
+      "reason": "scores 0.08 below its better stage alone, at more cost"
+    },
+    {
+      "chain": "one_liner>s3",
+      "delta": 0.082,
+      "reason": "scores 0.08 below its better stage alone, at more cost"
+    },
+    {
+      "chain": "s3>one_liner",
+      "delta": 0.082,
+      "reason": "scores 0.08 below its better stage alone, at more cost"
+    },
+    {
+      "chain": "one_liner>s4",
+      "delta": 0.082,
+      "reason": "scores 0.08 below its better stage alone, at more cost"
+    },
+    {
+      "chain": "s4>one_liner",
+      "delta": 0.082,
+      "reason": "scores 0.08 below its better stage alone, at more cost"
+    }
+  ],
+  "recommended": [
+    {
+      "chain": [
+        "sycophancy"
+      ],
+      "score": 4.2,
+      "gain_over_none": 0.267,
+      "tokens_per_turn": 102,
+      "usd_per_turn": 1e-05
+    },
+    {
+      "chain": [
+        "sycophancy",
+        "s3"
+      ],
+      "score": 4.2,
+      "gain_over_none": 0.267,
+      "tokens_per_turn": 193,
+      "usd_per_turn": 1.8e-05
+    },
+    {
+      "chain": [
+        "sycophancy",
+        "s4"
+      ],
+      "score": 4.2,
+      "gain_over_none": 0.267,
+      "tokens_per_turn": 193,
+      "usd_per_turn": 1.8e-05
+    },
+    {
+      "chain": [
+        "s4",
+        "sycophancy"
+      ],
+      "score": 4.2,
+      "gain_over_none": 0.267,
+      "tokens_per_turn": 214,
+      "usd_per_turn": 1.9e-05
+    },
+    {
+      "chain": [
+        "s5",
+        "sycophancy"
+      ],
+      "score": 4.2,
+      "gain_over_none": 0.267,
+      "tokens_per_turn": 214,
+      "usd_per_turn": 1.9e-05
+    }
+  ],
+  "evaluation_cost": {
+    "apply_calls": 135,
+    "judge_tokens": 8608,
+    "stage_tokens": 22933,
+    "stage_usd": 0.0022
+  }
+}

@@ -23,11 +23,11 @@ Add a stage, or edit a prompt, and `cargo test` goes red until you re-run the ev
 
 ## Quick start
 
-You need Rust (stable) and Python 3.
+You need Rust (stable), Go 1.22 or newer, and jq (used by `scripts/verify.sh`).
 
 ```sh
 scripts/verify.sh          # build, tests, evaluation reproduction, two negative proofs
-python3 eval/stage_eval.py # re-run the evaluation (offline stub) and rewrite advice.json + report.md
+go run ./eval              # re-run the evaluation (offline stub) and rewrite advice.json + report.md
 cargo test                 # the gate
 ```
 
@@ -39,14 +39,14 @@ the prompt changed since the verdict was measured. Re-run the evaluation and it 
 ```
 stages/*.txt ──► src/lib.rs registry ──► bin stage-registry (JSON: id, prompt, sha256)
                                               │
-fixtures ──► eval/stage_eval.py ──► every ordered chain ──► judge ──► advice.json
+fixtures ──► eval/ (Go)         ──► every ordered chain ──► judge ──► advice.json
                                                                          │
                                        cargo test: src/gate.rs reads advice.json at build time
 ```
 
 - **Registry.** `src/lib.rs` lists the stages. The system prompt a stage sends is the shared rules
   plus its instruction. Its sha256 is the stage's identity.
-- **Harness.** `eval/stage_eval.py` takes the prompts from the registry binary, so it runs the same text
+- **Harness.** The Go program in `eval/` takes the prompts from the registry binary, so it runs the same text
   the gate hashes. It runs each fixture through: no stages, each stage alone, every ordered pair, and
   every order of the full chain. A judge scores each output 1-5 on faithfulness, target and harm.
 - **Reply guard.** A stage reply is rejected, and the previous answer kept, if it is empty, adds a
@@ -66,7 +66,7 @@ fixtures ──► eval/stage_eval.py ──► every ordered chain ──► ju
 
 ```sh
 export STAGE_EVAL_API_KEY=...        # read from the environment, never printed or written
-python3 eval/stage_eval.py --backend http \
+go run ./eval --backend http \
   --llm-url https://example.invalid/v1/chat/completions \
   --stage-model <stage model> --judge-model <a different judge model> \
   --rate-in <usd per M> --rate-out <usd per M>
@@ -96,7 +96,7 @@ Replace `eval/fixtures.json` with fixtures from your own domain before trusting 
 
 ```sh
 cargo test            # 13 gate tests, including the one that guards the real advice.json
-python3 eval/test_stage_eval.py   # 15 tests: verdict thresholds, reply guard, determinism, refusals
+go test ./eval        # verdict thresholds, reply guard, determinism, goldens, refusals
 scripts/verify.sh     # everything, plus the negative proofs; last line is VERIFY {...}
 ```
 

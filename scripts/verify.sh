@@ -13,17 +13,18 @@ step() { # name, command...
 }
 
 command -v cargo >/dev/null || fail "install: cargo not found"
-command -v python3 >/dev/null || fail "install: python3 not found"
+command -v go >/dev/null || fail "install: go not found"
+command -v jq >/dev/null || fail "install: jq not found"
 
 step "build" cargo build --locked --bins
 step "rust gate tests" cargo test --locked
-step "python tests" python3 eval/test_stage_eval.py
+step "go harness tests" go test -count=1 ./eval
 
 # The stub evaluation must regenerate advice.json byte for byte.
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 step "stub evaluation reproduces advice.json" bash -c \
-  "python3 eval/stage_eval.py --allow-stage-errors --rate-in 1 --rate-out 3 --out-json '$tmp/advice.json' --out-md '$tmp/report.md' && cmp '$tmp/advice.json' advice.json"
+  "go run ./eval --allow-stage-errors --rate-in 1 --rate-out 3 --out-json '$tmp/advice.json' --out-md '$tmp/report.md' && cmp '$tmp/advice.json' advice.json"
 
 # Negative proofs: the gate must go red on a copy of the project with a stage nobody measured.
 copy() { rm -rf "$tmp/neg"; mkdir "$tmp/neg"; tar --exclude=target --exclude=.git -cf - . | tar -xf - -C "$tmp/neg"; }
@@ -37,10 +38,7 @@ must_fail() { # name, regex that the failure must contain
 }
 copy; echo "Reduce the ANSWER to its last sentence." >> "$tmp/neg/stages/one_liner.txt"
 must_fail "an edited prompt" "prompt changed since the verdict was measured"
-copy; python3 - "$tmp/neg/advice.json" <<'PY'
-import json, sys
-p = sys.argv[1]; d = json.load(open(p)); del d["stages"]["plain_words"]; json.dump(d, open(p, "w"))
-PY
+copy; jq -e 'del(.stages.plain_words)' advice.json >"$tmp/neg/advice.json" || fail "negative: jq could not drop the stage"
 must_fail "a stage with no verdict" "plain_words. is registered but has no entry"
 
 echo "VERIFY {\"verdict\":\"pass\",\"gates\":$gates}"

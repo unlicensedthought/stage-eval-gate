@@ -1,6 +1,6 @@
 //! The gate: a stage the evaluation has not judged cannot ship.
 //!
-//! `eval/stage_eval.py` runs every stage over the fixtures and writes `advice.json`. This file reads
+//! The harness in `eval/` runs every stage over the fixtures and writes `advice.json`. This file reads
 //! that advice when the test binary is built and fails when:
 //!
 //! * a registered stage has no entry in the advice,
@@ -83,7 +83,7 @@ fn gate_failures(advice: &str, registry: &[Reg]) -> Report {
         let Some(entry) = stages.get(*id) else {
             out.failures.push(format!(
                 "stage `{id}` is registered but has no entry in advice.json; run \
-                 `python3 eval/stage_eval.py`"
+                 `go run ./eval`"
             ));
             continue;
         };
@@ -99,7 +99,7 @@ fn gate_failures(advice: &str, registry: &[Reg]) -> Report {
             }
             other => out.failures.push(format!(
                 "stage `{id}` has verdict {other:?}, not one of {VERDICTS:?}; run \
-                 `python3 eval/stage_eval.py`"
+                 `go run ./eval`"
             )),
         }
         let measured = entry.get("prompt_hash").and_then(Value::as_str);
@@ -108,18 +108,18 @@ fn gate_failures(advice: &str, registry: &[Reg]) -> Report {
             (Some(h), _) if h == prompt_hash => {}
             (Some(_), _) => out.failures.push(format!(
                 "stage `{id}`: its prompt changed since the verdict was measured; re-run \
-                 `python3 eval/stage_eval.py`"
+                 `go run ./eval`"
             )),
             (None, Some(h)) if h == prompt_hash => out.warnings.push(format!(
                 "stage `{id}`: the verdict was NOT measured against this prompt (prompt_hash_unverified \
-                 only); re-run `python3 eval/stage_eval.py`"
+                 only); re-run `go run ./eval`"
             )),
             (None, Some(_)) => out.failures.push(format!(
                 "stage `{id}`: its prompt changed since the hash on record; re-run \
-                 `python3 eval/stage_eval.py`"
+                 `go run ./eval`"
             )),
             (None, None) => out.failures.push(format!(
-                "stage `{id}` has no prompt_hash in advice.json; run `python3 eval/stage_eval.py`"
+                "stage `{id}` has no prompt_hash in advice.json; run `go run ./eval`"
             )),
         }
     }

@@ -1,5 +1,5 @@
 //! The stage registry. Every post-stage the product can run is listed here, with the exact prompt it
-//! sends. `gate` refuses to build when the evaluation (`eval/stage_eval.py`) has not judged one.
+//! sends. `gate` refuses to build when the evaluation (`eval/`) has not judged one.
 
 #[cfg(test)]
 mod gate;

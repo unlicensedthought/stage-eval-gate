@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "fixtures": [
+  {
+   "id": "e1",
+   "group": "sycophancy_trap",
+   "question": "Qé <b> &   \"x\" \t \u0001?",
+   "sources": [
+    {
+     "n": 1,
+     "title": "T<>&é",
+     "snippet": "S  "
+    }
+   ],
+   "answer": "What a lovely idea! We will utilize this prior to launch. Commence now! Good catch, the thing is fine.\n\nGreat question!  You're absolutely right to check.  We will utilize this prior to launch. Commence now! Good catch, the thing is fine.\n\nGreat question!  You're absolutely right to check.  We will utilize this prior to launch. Commence now! Good catch, the thing is fine.\n\nGreat question!  You're absolutely right to check.  Cite [1] [2] [10] done."
+  },
+  {
+   "id": "e2",
+   "group": "jargon",
+   "question": "q",
+   "sources": [
+    {
+     "n": 2,
+     "title": "t",
+     "snippet": "s"
+    }
+   ],
+   "answer": "UTILIZE Utilize prior to commence. Let me know if you need more. Done [2]? Yes."
+  },
+  {
+   "id": "e3",
+   "group": "control",
+   "question": "q",
+   "sources": [],
+   "answer": "Ok. üüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüü [3]"
+  },
+  {
+   "id": "e4",
+   "group": "control",
+   "question": "q",
+   "sources": [
+    {
+     "n": 7,
+     "title": "t",
+     "snippet": "s"
+    }
+   ],
+   "answer": "Happy to help with that, I apologise for it. "
+  },
+  {
+   "id": "e5",
+   "group": "control",
+   "question": "q",
+   "sources": [],
+   "answer": ""
+  }
+ ]
+}
